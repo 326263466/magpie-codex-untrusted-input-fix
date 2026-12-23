@@ -1,0 +1,51 @@
+{
+  "name": "magpie-codex-untrusted-input-fix",
+  "version": "1.0.0",
+  "description": "Magpie gateway middleware that rewrites Codex synthetic untrusted_input tool calls (such as visualization_state_*) into user messages to fix Gemini / Anthropic-GenAI bridge HTTP 500 signature layout errors.",
+  "type": "module",
+  "license": "MIT",
+  "author": "326263466",
+  "files": [
+    "codex-untrusted-input-fix.middleware.js",
+    "README.md",
+    "README_zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-middleware",
+    "codex",
+    "gemini",
+    "anthropic",
+    "visualization"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/326263466/magpie-codex-untrusted-input-fix.git"
+  },
+  "homepage": "https://github.com/326263466/magpie-codex-untrusted-input-fix#readme",
+  "bugs": {
+    "url": "https://github.com/326263466/magpie-codex-untrusted-input-fix/issues"
+  },
+  "magpie": {
+    "name": "Codex Untrusted Input Fix",
+    "middleware": "./codex-untrusted-input-fix.middleware.js",
+    "summary": {
+      "en": "Rewrites Codex synthetic untrusted_input tool calls (such as visualization_state_*) into normal user context messages before protocol translation, preventing HTTP 500 \"Signed GenAI history contains content outside its Part layout\" errors on Gemini / Anthropic-GenAI bridges while keeping interactive HTML previews working.",
+      "zh": "在协议转换前将 Codex 注入的虚拟 untrusted_input 工具调用（如可视化预览卡片的 visualization_state_*）改写为普通 user 上下文消息，彻底解决 Gemini / Anthropic-GenAI 桥接报错 HTTP 500「Signed GenAI history contains content outside its Part layout」，同时完整保留交互式 HTML 预览功能。"
+    },
+    "options": {
+      "enabled": true,
+      "header": "[UI / visualization state update]",
+      "toolNames": [
+        "untrusted_input"
+      ],
+      "models": []
+    },
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz48cGF0aCBkPSJNMzIgMTFMNDkgMThWMzFDNDkgNDIuNSA0MS44IDUwLjggMzIgNTRDMjIuMiA1MC44IDE1IDQyLjUgMTUgMzFWMThMMzIgMTFaIiBmaWxsPSIjMUUyOTNCIiBzdHJva2U9IiMzOEJERjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNCAzMkwyOS41IDM3LjVMNDEgMjYiIHN0cm9rZT0iIzM0RDM5OSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+  }
+}
